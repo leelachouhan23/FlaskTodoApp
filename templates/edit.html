@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Edit Task</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+<div class="container">
+    <h1>Edit Task</h1>
+
+    <form method="POST" action="/update/{{ task._id }}">
+        <input type="text" name="task" value="{{ task.text }}" required>
+        <button type="submit">Save</button>
+    </form>
+
+    <br>
+    <a href="/">Cancel</a>
+</div>
+</body>
+</html>

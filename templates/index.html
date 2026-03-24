@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>ToDo App</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+<div class="container">
+    <h1>My ToDo List</h1>
+
+    <form method="POST" action="/add">
+        <input type="text" name="task" placeholder="Enter task" required>
+        <button type="submit">Add</button>
+    </form>
+
+    <ul>
+        {% for task in tasks %}
+        <li class="task-box">
+                <span class="
+            {% if task.done %}done{% endif %}
+            {% if task.edited %}edited{% endif %}">
+            {{ task.text }}
+        </span>
+            <div class="actions">
+                <a href="/complete/{{ task._id }}">✔ Done</a>
+                <a href="/edit/{{ task._id }}">Edit</a>
+                <a href="/delete/{{ task._id }}">Delete</a>
+            </div>
+        </li>
+        {% endfor %}
+    </ul>
+
+</div>
+</body>
+</html>
